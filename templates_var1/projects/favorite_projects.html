@@ -13,17 +13,16 @@
     <div class="project-header">
         <h2 class="project-title">Избранные проекты</h2>
     </div>
-    <p class="project-subtitle">Проекты, которые вас заинтересовали</p>
 
     <div class="projects-grid">
-        {% for project in projects %}
+        {% for project in page_obj %}
         {% include 'includes/project-card.html' %}
         {% empty %}
-        {% include 'includes/empty-project-card.html' with empty_title="Пока нет избранных проектов" empty_message="Добавляйте проекты в избранное, чтобы не потерять их" button_link="/projects/list" button_text="Посмотреть проекты" %}
+        <p>Пока нет избранных проектов. <a class="filter-reset" href="{% url 'project_list' %}">Посмотреть проекты</a></p>
         {% endfor %}
     </div>
 
-    {% include 'includes/project-fav-toggle.js' %}
+    {% include 'includes/pagination.html' %}
 </div>
 
 {% endblock %}

@@ -72,11 +72,13 @@
   gap: 12px;
   align-items: center;
   justify-content: flex-end;
+  min-width: 0;
 }
 
 .user-menu {
   cursor: pointer;
   user-select: none;
+  min-width: 0;
 }
 
 .button {
@@ -93,6 +95,7 @@
 .avatar {
   width: 24px;
   height: 24px;
+  flex-shrink: 0;
   border-radius: 9999px;
   object-fit: cover;
 }
@@ -100,6 +103,9 @@
 .username {
   margin-left: 6px;
   display: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (min-width: 640px) {
@@ -108,12 +114,33 @@
   }
 }
 
+@media (max-width: 760px) {
+  .header-content {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .user-actions {
+    gap: 4px;
+  }
+}
+
 .user-sidebar {
   position: fixed;
   top: 0;
   right: 0;
-  width: 250px;
+  width: min(282px, 100%);
   height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
   background-color: #fff;
   box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
   padding: 24px 16px;
@@ -122,12 +149,14 @@
   z-index: 100;
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
 }
 
 .user-sidebar.show {
   transform: translateX(0);
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
 }
 
 .user-sidebar a {
@@ -140,6 +169,13 @@
 
 .user-sidebar a:hover {
   color: #1d4ed8;
+}
+
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  color: #b91c1c;
+  font-weight: 500;
 }
 
 .sidebar-divider {

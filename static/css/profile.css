@@ -18,15 +18,16 @@
 
 .profile-info {
     display: flex;
-    align-items: center;
     gap: 20px;
-    align-items: flex-start
+    align-items: flex-start;
+    min-width: 0;
 }
 
 .profile-avatar {
     margin-top: 10px;
     width: 80px;
     height: 80px;
+    flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -35,6 +36,8 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .profile-name {
@@ -51,18 +54,29 @@
 
 .profile-contacts {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
     font-size: 13px;
     color: #666;
 }
 
 .profile-actions {
-    min-width: 415px;
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     justify-content: flex-end;
 }
 
 .projects-grid-single {
     grid-template-columns: 1fr;
+}
+
+@media (max-width: 760px) {
+    .profile-header {
+        flex-direction: column;
+    }
+
+    .profile-actions {
+        justify-content: flex-start;
+    }
 }

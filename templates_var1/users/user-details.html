@@ -6,7 +6,6 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/project_list.css' %}">
 <link rel="stylesheet" href="{% static 'css/profile.css' %}">
-<link rel="stylesheet" href="{% static 'css/skills.css' %}">
 {% endblock %}
 
 {% with page_id="profile" %}
@@ -33,24 +32,24 @@
                     {% endif %}
                     {% if user.github_url %}
                     <span>{% include 'includes/svg/github.html' %}
-                        <a href="{{ user.github_url }}" target="_blank">GitHub</a>
+                        <a href="{{ user.github_url }}" target="_blank" rel="noopener">GitHub</a>
                     </span>
                     {% endif %}
                 </div>
             </div>
         </div>
         <div class="profile-actions">
-            <a href="#"
-               class="black-button black-button-share share-button"
-               data-url="/users/{{ user.id }}">
+            <button type="button" class="black-button black-button-share share-button"
+                    aria-label="Поделиться профилем" title="Поделиться профилем"
+                    data-url="{% url 'users:profile' user.pk %}">
                 {% include 'includes/svg/share.html' %}
-            </a>
+            </button>
             {% if request.user.id == user.id %}
-            <a href="/users/edit-profile" class="black-button">
+            <a href="{% url 'users:edit_profile' %}" class="black-button">
                 {% include 'includes/svg/pen.html' %}
                 Редактировать
             </a>
-            <a href="/projects/create-project" class="black-button">
+            <a href="{% url 'project_create' %}" class="black-button">
                 {% include 'includes/svg/plus.html' %}
                 Добавить проект
             </a>
@@ -64,7 +63,7 @@
         {% for project in user.owned_projects.all %}
         <div class="collapsed-project-card">
             <div class="collapsed-project-card-header">
-                <h4><a href="/projects/{{ project.id }}">{{ project.name }}</a></h4>
+                <h4><a href="{% url 'project_detail' project.pk %}">{{ project.name }}</a></h4>
                 <span class="project-status-black">
                     {% if project.status == "open" %}
                         Открыт
@@ -81,7 +80,7 @@
                 </div>
                 <div class="collapsed-project-card-footer">
                     <p class="project-date">{{ project.created_at|date:"d.m.Y" }}</p>
-                    {% with count=project.participants.count %}
+                    {% with count=project.participant_count %}
                     <div class="project-participants">
                         {% include 'includes/svg/participants.html' %}
                         {{ count }}

@@ -12,7 +12,7 @@
 <div class="project-container">
     <div class="project-card">
         <div class="project-card-header">
-            <a href="/users/{{ project.owner.id }}">
+            <a href="{% url 'users:profile' project.owner_id %}">
                 <div class="project-card-header-left">
                     {% if project.owner.avatar %}
                         <img src="{{ project.owner.avatar.url }}" alt="Аватар автора" class="project-author-avatar">
@@ -45,51 +45,42 @@
                 {% if project.github_url %}
                 <p class="project-link">
                     {% include 'includes/svg/github.html' %}
-                    <a href="{{ project.github_url }}" target="_blank">Репозиторий на GitHub</a>
+                    <a href="{{ project.github_url }}" target="_blank" rel="noopener">Репозиторий на GitHub</a>
                 </p>
                 {% endif %}
         </div>
         <div class="project-actions">
-            {% if user.is_authenticated %}
-            <button
-                    class="black-button project-fav-icon {% if project in user.favorites.all %}favorite{% else %}not-favorite{% endif %}"
-                    data-project-id="{{ project.id }}"
-                    data-fav="{% if project in user.favorites.all %}true{% else %}false{% endif %}"
-                    title="Добавить в избранное"
-            >
-                {% include 'includes/svg/heart.html' %}
-            </button>
-            {% endif %}
-            <a href="#"
-               class="black-button black-button-share share-button"
-               data-url="/projects/{{ project.id }}">
+            {% include 'includes/favorite-control.html' with button_class="black-button" %}
+            <button type="button" class="black-button black-button-share share-button"
+                    aria-label="Поделиться проектом" title="Поделиться проектом"
+                    data-url="{% url 'project_detail' project.pk %}">
                 {% include 'includes/svg/share.html' %}
-            </a>
-            {% if user.id == project.owner.id %}
-                <a href="/projects/{{ project.id }}/edit" class="black-button">
+            </button>
+            {% if can_manage_project %}
+                <a href="{% url 'project_edit' project.pk %}" class="black-button">
                     {% include 'includes/svg/pen.html' %}
                     Редактировать
                 </a>
                 {% if project.status == "open" %}
-                    <button class="black-button" id="complete-project-btn" data-id="{{ project.id }}">
+                    <button type="button" class="black-button" id="complete-project-btn"
+                            data-url="{% url 'project_complete' project.pk %}">
                         Завершить проект
                     </button>
                 {% endif %}
-            {% else %}
-                {% if user.is_authenticated %}
-                    <button id="participate-btn" class="black-button"
-                            data-project="{{ project.id }}"
-                            data-user-id="{{ request.user.id }}"
-                            data-user-name="{{ request.user.name }} {{ request.user.surname }}"
-                            data-user-avatar="{% if request.user.avatar %}{{ request.user.avatar.url }}{% else %}{% static 'images/default-avatar.png' %}{% endif %}"
-                    >
-                        {% if request.user in project.participants.all %}
-                            Отказаться от участия
-                        {% else %}
-                            Участвовать
-                        {% endif %}
-                    </button>
-                {% endif %}
+            {% elif can_participate %}
+                <button type="button" id="participate-btn" class="black-button"
+                        data-url="{% url 'project_toggle_participate' project.pk %}"
+                        data-user-id="{{ request.user.id }}"
+                        data-user-url="{% url 'users:profile' request.user.pk %}"
+                        data-user-name="{{ request.user.name }} {{ request.user.surname }}"
+                        data-user-avatar="{% if request.user.avatar %}{{ request.user.avatar.url }}{% else %}{% static 'images/default-avatar.png' %}{% endif %}"
+                >
+                    {% if is_participant %}
+                        Отказаться от участия
+                    {% else %}
+                        Участвовать
+                    {% endif %}
+                </button>
             {% endif %}
         </div>
 
@@ -99,7 +90,7 @@
     <h3>Участники проекта (<span id="participants-count" style="display:inline">{{ project.participants.all|length }}</span>)</h3>
     <div id="participants-list" class="participants-list">
         {% for member in project.participants.all %}
-        <a href="/users/{{ member.id }}" id="participant-{{ member.id }}">
+        <a href="{% url 'users:profile' member.pk %}" id="participant-{{ member.id }}">
             <div class="participant-item">
                 {% if member.avatar %}
                     <img src="{{ member.avatar.url }}" alt="Аватар" class="participant-avatar">
@@ -119,7 +110,6 @@
         {% endfor %}
         </div>
     </div>
-    {% include 'includes/project-fav-toggle.js' %}
 </div>
 {% endblock %}
 {% endwith %}

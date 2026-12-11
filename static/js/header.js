@@ -10,22 +10,36 @@
     function openSidebar() {
       sidebar.classList.add('show');
       overlay.classList.add('show');
+      userMenu.setAttribute('aria-expanded', 'true');
+      sidebar.querySelector('a').focus();
     }
 
     function closeSidebar() {
       sidebar.classList.remove('show');
       overlay.classList.remove('show');
+      userMenu.setAttribute('aria-expanded', 'false');
     }
 
     userMenu.addEventListener('click', (e) => {
       e.stopPropagation();
-      openSidebar();
+      if (sidebar.classList.contains('show')) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
     });
 
     document.addEventListener('click', (e) => {
       const isClickInside = sidebar.contains(e.target) || userMenu.contains(e.target);
       if (!isClickInside && sidebar.classList.contains('show')) {
         closeSidebar();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('show')) {
+        closeSidebar();
+        userMenu.focus();
       }
     });
   });

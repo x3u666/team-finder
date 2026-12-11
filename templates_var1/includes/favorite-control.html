@@ -1,0 +1,17 @@
+{% if features_available %}
+    {% if request.user.is_authenticated %}
+        {% with label=project.is_favorited|yesno:"Удалить из избранного,Добавить в избранное" %}
+        <button type="button" class="project-fav-icon {{ button_class|default:'' }} {{ project.is_favorited|yesno:'favorite,not-favorite' }}"
+                data-favorite-url="{% url 'project_toggle_favorite' project.pk %}"
+                aria-pressed="{{ project.is_favorited|yesno:'true,false' }}" aria-label="{{ label }}" title="{{ label }}">
+            {% include 'includes/svg/heart.html' %}
+        </button>
+        {% endwith %}
+    {% else %}
+        <a class="project-fav-icon {{ button_class|default:'' }} not-favorite"
+           href="{% url 'users:login' %}?next={{ request.get_full_path|urlencode:'' }}"
+           aria-label="Войти, чтобы добавить в избранное" title="Войдите, чтобы добавить в избранное">
+            {% include 'includes/svg/heart.html' %}
+        </a>
+    {% endif %}
+{% endif %}

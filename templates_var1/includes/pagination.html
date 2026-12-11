@@ -1,0 +1,17 @@
+{% if page_obj.has_other_pages %}
+<nav class="pagination" aria-label="Страницы списка">
+    {% if page_obj.has_previous %}
+    <a href="?{{ query_prefix }}page={{ page_obj.previous_page_number }}" class="page-btn" aria-label="Предыдущая страница">←</a>
+    {% endif %}
+    {% for num in page_obj.paginator.page_range %}
+    {% if page_obj.number == num %}
+    <span class="page-btn active" aria-current="page">{{ num }}</span>
+    {% else %}
+    <a href="?{{ query_prefix }}page={{ num }}" class="page-btn">{{ num }}</a>
+    {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+    <a href="?{{ query_prefix }}page={{ page_obj.next_page_number }}" class="page-btn" aria-label="Следующая страница">→</a>
+    {% endif %}
+</nav>
+{% endif %}

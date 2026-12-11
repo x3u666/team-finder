@@ -56,6 +56,10 @@ button {
   stroke: #555555;
 }
 
+.black-button.not-favorite svg {
+  stroke: currentColor;
+}
+
 svg {
   width: 16px;
   height: 16px;

@@ -21,10 +21,8 @@
                 {% else %}
                     <img src="{% static 'images/default-avatar.png' %}" alt="Аватар по умолчанию">
                 {% endif %}
-                <div class="overlay">
-                    <button type="button" onclick="document.getElementById('id_avatar').click()">Заменить</button>
-                </div>
             </div>
+            {{ form.avatar.label_tag }}
             {{ form.avatar }}
         </div>
 
@@ -37,6 +35,11 @@
                 {{ form.surname.label_tag }}
                 {{ form.surname }}
             </div>
+        </div>
+
+        <div class="form-field">
+            {{ form.email.label_tag }}
+            {{ form.email }}
         </div>
 
         <div class="form-field">
@@ -66,7 +69,7 @@
         {% endif %}
 
         <div class="form-actions">
-            <a href="/users/{{ user.id }}" class="cancel-button">Отмена</a>
+            <a href="{% url 'users:profile' user.pk %}" class="cancel-button">Отмена</a>
             <button type="submit" class="save-button">Сохранить</button>
         </div>
     </form>
